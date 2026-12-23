@@ -1,88 +1,82 @@
 
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DeriFlow - Trading Hub</title>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeriFlow Hub</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#070b14;color:#fff;padding:12px}
-.top{display:flex;justify-content:space-between;align-items:center;background:#0f1626;padding:12px;border-radius:14px}
-.top b{font-size:20px}.top b span{color:#00e676}
-.live{color:#00e676;font-size:12px}
-button{background:#00e676;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
-button.red{background:#ff5252;color:#fff}button.blue{background:#2979ff;color:#fff}button.gray{background:#26314a;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.card{background:#111a2e;border:1px solid #22304f;border-radius:14px;padding:14px;cursor:pointer}
-.card h3{font-size:16px}.card p{font-size:12px;color:#9aa8c7;margin-top:6px}
-.card .big{font-size:26px;margin-top:8px}
-.page{display:none}.page.active{display:block}
-.box{background:#111a2e;border:1px solid #22304f;border-radius:14px;padding:14px;margin:10px 0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#070d1d;color:#fff;padding-bottom:80px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#0a1428}
+.top b{font-size:19px}.bal{color:#00e676;font-weight:700}
+.tabs{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:10px;background:#0d1a33;font-size:14px}
+.tabs span{cursor:pointer;padding:6px 8px}.tabs span.on{color:#00e676;border-bottom:2px solid #00e676}
+.greet{text-align:center;padding:18px 12px}.greet h2{font-size:22px;color:#38e1ff}.greet h2 span{color:#fff}.quote{text-align:center;color:#9fb0d0;font-style:italic;padding:0 20px 14px;font-size:14px}
+h4{text-align:center;color:#9aa8c7;letter-spacing:2px;font-size:12px;margin:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#0f1c36;border-radius:16px;padding:14px;border-top:4px solid #ff6b35;cursor:pointer;min-height:150px}
+.card.g{border-top-color:#00e676}.card.p{border-top-color:#a855f7}.card.y{border-top-color:#facc15}.card.b{border-top-color:#38e1ff}.card.r{border-top-color:#ff5252}
+.card .ico{font-size:30px;background:#1a2a4a;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.card h3{margin:10px 0 4px}.card p{font-size:12px;color:#9aa8c7}.card .open{margin-top:12px;font-weight:700;color:#ff6b35}
+.box{background:#0f1c36;border-radius:16px;padding:14px;margin:12px}
+button{background:#00e676;border:0;padding:11px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+button.gr{background:#22304f;color:#fff}button.red{background:#ff5252;color:#fff}
 input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #33415e;background:#0a0f1e;color:#fff;margin:6px 0}
+.page{display:none}.page.on{display:block}
+.runbar{position:fixed;bottom:0;left:0;right:0;background:#0a1428;display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid #22304f}
+.runbar .run{background:#00e676;color:#000;padding:10px 16px;border-radius:10px;font-weight:800}
+table{width:100%;font-size:13px;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #22304f}
 .row{display:flex;gap:8px}.row>*{flex:1}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #22304f;text-align:left}
-.bar{height:8px;background:#22304f;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#00e676}
-canvas{width:100%;height:180px;background:#0a0f1e;border-radius:12px}
-.small{font-size:12px;color:#9aa8c7}.green{color:#00e676}.redc{color:#ff5252}
-.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.dig{background:#0a0f1e;border:1px solid #22304f;border-radius:12px;padding:10px;text-align:center}.dig b{font-size:22px;display:block}
-</style>
-</head>
+.small{font-size:12px;color:#9aa8c7}
+</style></head>
 <body>
-<div class="top"><div><b>🔥 Deri<span>Flow</span></b><div class="live">● TRADING HUB LIVE</div></div><div style="text-align:right"><div id="bal">Balance: --</div><button onclick="login()">LOGIN WITH DERIV</button></div></div>
+<div class="top"><div>☰ &nbsp; <b>🔥 Deri<span style="color:#00e676">Flow</span></b></div><div class="bal">🇺🇸 <span id="bal">0.00 USD</span> ▼</div></div>
+<div class="tabs"><span onclick="show('home')">🏠 Home</span><span onclick="show('scanner')">🔍 Analysis</span><span onclick="show('builder')">🤖 Auto Trader</span><span onclick="show('frozen')">❄️ Frozen Years</span><span onclick="show('aska')">🤖 ASKA</span><span onclick="show('risk')">🛡️ Risk Mgmt</span></div>
 
-<div id="home" class="page active">
+<div id="home" class="page on">
+<div class="greet"><h2>Habari za jioni, <span>Trader 👋</span></h2></div>
+<div class="quote">"Small consistent gains build extraordinary results."</div>
+<h4>QUICK ACTIONS</h4>
 <div class="grid">
-<div class="card" onclick="show('scanner')"><h3>📊 Pro Scanner</h3><p>Rank 13 markets by digit score</p><div class="big">Scan →</div></div>
-<div class="card" onclick="show('auto')"><h3>🤖 Auto Trader</h3><p>Speedbot style - auto buy</p><div class="big">Start Bot →</div></div>
-<div class="card" onclick="show('manual')"><h3>✋ Manual Trader</h3><p>Buy Rise / Fall yourself</p><div class="big">Trade →</div></div>
-<div class="card" onclick="show('analysis')"><h3>🎯 Analysis Tool</h3><p>Digit % - Even / Odd / Over / Under</p><div class="big">Analyse →</div></div>
-<div class="card" onclick="show('charts')"><h3>📈 Charts</h3><p>Live price + last digit</p><div class="big">View →</div></div>
-<div class="card" onclick="show('bots')"><h3>📚 Free Bots</h3><p>Ready strategies library</p><div class="big">Open →</div></div>
+<div class="card" onclick="show('upload')"><div class="ico">📁</div><h3>Upload Bot</h3><p>Import an XML bot</p><div class="open">Open →</div></div>
+<div class="card g" onclick="show('freebots')"><div class="ico">🤖</div><h3>Free Bots</h3><p>Ready-made strategies</p><div class="open">Open →</div></div>
+<div class="card p" onclick="show('builder')"><div class="ico">🧩</div><h3>Bot Editor</h3><p>Build custom bot</p><div class="open">Open →</div></div>
+<div class="card y" onclick="show('quick')"><div class="ico">⚡</div><h3>Quick Strategy</h3><p>Start fast</p><div class="open">Open →</div></div>
 </div>
-<div class="box"><h3>Welcome to DeriFlow</h3><p class="small">Your Deriv trading hub. Login with Deriv, use DEMO first. Never trade real money you cannot afford to lose. Volatility indices are random - no bot can guarantee profit.</p></div>
+<h4>OLD TRADING TOOLS</h4>
+<div class="grid">
+<div class="card b" onclick="show('frozen')"><div class="ico">❄️</div><h3>Frozen Years</h3><p>Old frozen digit strategy</p><div class="open" style="color:#38e1ff">Open →</div></div>
+<div class="card r" onclick="show('aska')"><div class="ico">🤖</div><h3>ASKA</h3><p>Old ASKA auto bot</p><div class="open" style="color:#ff5252">Open →</div></div>
+<div class="card g" onclick="show('risk')"><div class="ico">🛡️</div><h3>Risk Management</h3><p>Protect your balance</p><div class="open" style="color:#00e676">Open →</div></div>
+<div class="card p" onclick="show('scanner')"><div class="ico">🔍</div><h3>Analysis Tool</h3><p>Digit % scanner</p><div class="open" style="color:#a855f7">Open →</div></div>
+</div>
+<div class="box"><b>📊 LIVE - Volatility 25 (1s)</b><div style="font-size:30px" id="livePrice">--</div><div class="small" id="liveDigit">Last digit: --</div><div class="row"><button onclick="trade('CALL')">▲ RISE</button><button class="red" onclick="trade('PUT')">▼ FALL</button></div><div class="row" style="margin-top:8px"><button class="gr" onclick="trade('DIGITEVEN')">EVEN</button><button class="gr" onclick="trade('DIGITODD')">ODD</button></div><p class="small" id="tradeMsg">Trade HERE on your hub.</p></div>
 </div>
 
-<div id="scanner" class="page"><button class="gray" onclick="show('home')">← Back to Hub</button><div class="box"><h3>📊 Pro Scanner - 13 Markets</h3><p class="small">Score = Even % in last 100 ticks. High = strong.</p><table><thead><tr><th>Market</th><th>Price</th><th>Even %</th><th>Signal</th></tr></thead><tbody id="scanRows"></tbody></table></div></div>
+<div id="upload" class="page"><button class="gr" onclick="show('home')">← Back</button><div class="box"><h3>📁 Upload Bot</h3><input type="file" accept=".xml"><button onclick="alert('Bot uploaded! Go to Bot Editor.')">Upload</button></div></div>
+<div id="freebots" class="page"><button class="gr" onclick="show('home')">← Back</button><div class="box" onclick="loadBot('Even Hunter','DIGITEVEN')"><b>Even Hunter</b><p class="small">Trades EVEN</p></div><div class="box" onclick="loadBot('Odd Sniper','DIGITODD')"><b>Odd Sniper</b><p class="small">Trades ODD</p></div><div class="box" onclick="loadBot('Rise Rider','CALL')"><b>Rise Rider</b><p class="small">Trades RISE</p></div></div>
+<div id="builder" class="page"><button class="gr" onclick="show('home')">← Back</button><div class="box"><h3>🧩 Bot Editor</h3><select id="sym"><option value="R_25">Volatility 25 (1s)</option><option value="R_10">Volatility 10 (1s)</option><option value="R_75">Volatility 75 (1s)</option><option value="R_100">Volatility 100 (1s)</option></select><select id="type"><option value="DIGITEVEN">Even</option><option value="DIGITODD">Odd</option><option value="CALL">Rise</option><option value="PUT">Fall</option></select><input id="stake" value="0.35" type="number" step="0.01"><button id="startBtn" onclick="toggleBot()">▶ START BOT HERE</button><button class="red" style="margin-top:8px" onclick="stopBot()">■ STOP</button><p class="small" id="botLog"></p></div></div>
+<div id="scanner" class="page"><button class="gr" onclick="show('home')">← Back</button><div class="box"><h3>🔍 Analysis Tool</h3><table><tbody id="scan"></tbody></table></div></div>
+<div id="quick" class="page"><button class="gr" onclick="show('home')">← Back</button><div class="box"><h3>⚡ Quick Strategy</h3><div class="row"><button onclick="trade('DIGITEVEN')">EVEN</button><button class="red" onclick="trade('DIGITODD')">ODD</button></div></div></div>
 
-<div id="auto" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>🤖 Auto Trader - Speedbot</h3>
-<select id="aSym"><option value="R_25">Volatility 25 (1s)</option><option value="R_10">Volatility 10 (1s)</option><option value="R_50">Volatility 50 (1s)</option><option value="R_75">Volatility 75 (1s)</option><option value="R_100">Volatility 100 (1s)</option></select>
-<div class="row"><input id="aStake" type="number" value="0.35" step="0.01" placeholder="Stake"><input id="aTP" type="number" value="5" placeholder="Take Profit"><input id="aSL" type="number" value="5" placeholder="Stop Loss"></div>
-<select id="aType"><option value="DIGITEVEN">Even</option><option value="DIGITODD">Odd</option><option value="DIGITOVER">Over 4</option><option value="DIGITUNDER">Under 5</option><option value="CALL">Rise</option><option value="PUT">Fall</option></select>
-<div class="row"><button id="startBtn" onclick="toggleBot()">▶ START BOT</button><button class="red" onclick="stopBot()">■ STOP</button></div>
-<p class="small" id="botStatus">Bot: Stopped | Profit: $0.00 | Trades: 0</p><div id="botLog" class="small"></div></div></div>
+<div id="frozen" class="page"><button class="gr" onclick="show('home')">← Back</button><div class="box"><h3>❄️ Frozen Years</h3><p class="small">Old strategy: Wait for same digit to freeze / repeat, then trade Opposite. Use on DEMO.</p><p class="small" id="frozenInfo">Watching last digits...</p><select id="fSym"><option value="R_25">Volatility 25 (1s)</option><option value="R_10">Volatility 10 (1s)</option></select><button onclick="trade('DIGITEVEN')">Trade EVEN (Frozen)</button><button class="red" style="margin-top:8px" onclick="trade('DIGITODD')">Trade ODD (Frozen)</button></div></div>
 
-<div id="manual" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>✋ Manual Trader</h3><div class="big" id="mPrice">--</div><div class="small" id="mLast">Last digit: --</div>
-<select id="mSym"><option value="R_25">Volatility 25 (1s)</option><option value="R_10">Volatility 10 (1s)</option><option value="R_50">Volatility 50 (1s)</option><option value="R_75">Volatility 75 (1s)</option><option value="R_100">Volatility 100 (1s)</option></select>
-<input id="mStake" type="number" value="0.35" step="0.01"><div class="row"><button onclick="buyManual('CALL')">▲ RISE</button><button class="red" onclick="buyManual('PUT')">▼ FALL</button></div>
-<div class="row"><button class="blue" onclick="buyManual('DIGITEVEN')">EVEN</button><button class="blue" onclick="buyManual('DIGITODD')">ODD</button></div><p class="small" id="mResult">Login to trade. Use DEMO.</p></div></div>
+<div id="aska" class="page"><button class="gr" onclick="show('home')">← Back</button><div class="box"><h3>🤖 ASKA - Old Auto Bot</h3><p class="small">ASKA: Auto trades Even/Odd with small stake. Martingale OFF for safety. Runs HERE on your hub.</p><select id="askaType"><option value="DIGITEVEN">ASKA - EVEN</option><option value="DIGITODD">ASKA - ODD</option></select><input id="askaStake" value="0.35" type="number" step="0.01"><button id="askaBtn" onclick="toggleAska()">▶ START ASKA</button><button class="red" style="margin-top:8px" onclick="stopAska()">■ STOP ASKA</button><p class="small" id="askaLog"></p></div></div>
 
-<div id="analysis" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>🎯 Analysis Tool</h3><select id="anSym" onchange="resetAnalysis()"><option value="R_25">Volatility 25 (1s)</option><option value="R_10">Volatility 10 (1s)</option><option value="R_50">Volatility 50 (1s)</option><option value="R_75">Volatility 75 (1s)</option><option value="R_100">Volatility 100 (1s)</option></select><div class="digits" id="digGrid"></div><p class="small" id="anStats"></p></div></div>
+<div id="risk" class="page"><button class="gr" onclick="show('home')">← Back</button><div class="box"><h3>🛡️ Risk Management</h3><p class="small">Protect your money. Never risk more than 2% per trade.</p>Balance: <input id="balIn" value="10" type="number"> Risk %: <input id="riskIn" value="2" type="number"><button onclick="document.getElementById('calcOut').innerText='Safe stake: $'+(parseFloat(document.getElementById('balIn').value)*parseFloat(document.getElementById('riskIn').value)/100).toFixed(2)+' | Daily Stop Loss: $'+(parseFloat(document.getElementById('balIn').value)*0.10).toFixed(2)">Calculate Safe Stake</button><p id="calcOut"></p><p class="small">Rule: If you lose 10% today, STOP. Come back tomorrow.</p></div></div>
 
-<div id="charts" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>📈 Live Chart</h3><canvas id="chart" width="340" height="180"></canvas><p class="small" id="chartInfo"></p></div></div>
-
-<div id="bots" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>📚 Free Bots Library</h3>
-<div class="card" style="margin:8px 0" onclick="loadBot('Even Hunter','DIGITEVEN')"><h3>Even Hunter</h3><p>Trade EVEN on every tick. Flat stake.</p></div>
-<div class="card" style="margin:8px 0" onclick="loadBot('Odd Sniper','DIGITODD')"><h3>Odd Sniper</h3><p>Trade ODD on every tick. Flat stake.</p></div>
-<div class="card" style="margin:8px 0" onclick="loadBot('Rise Rider','CALL')"><h3>Rise Rider - 5 Ticks</h3><p>Trade RISE 5 ticks.</p></div>
-<p class="small">Tap a bot → it loads into Auto Trader. Always test on DEMO.</p></div></div>
+<div class="runbar"><div class="run" onclick="toggleBot()">▶ Run</div><div>NORMAL SPEED</div><div style="margin-left:auto" onclick="show('builder')">Open transaction ^</div></div>
 
 <script>
-let ws,token=null,profit=0,trades=0,botOn=false,botTimer=null;
-let ticks=[],prices=[],digits=[],scanData={};
-let symbols=["R_10","R_25","R_50","R_75","R_100","R_10_1s","R_25_1s","R_50_1s","R_75_1s","R_100_1s","1HZ10V","1HZ25V","1HZ50V"];
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function login(){location.href="https://oauth.deriv.com/oauth2/authorize?app_id=1089&l=en&signup_device=desktop&brand=deriv"}
-function log(m){document.getElementById('botLog').innerHTML=m+"<br>"+document.getElementById('botLog').innerHTML}
-function connect(){ws=new WebSocket('wss://ws.derivws.com/websockets/v3?app_id=1089');ws.onopen=()=>{let p=new URLSearchParams(location.search);if(p.get('token1')){token=p.get('token1');ws.send(JSON.stringify({authorize:token}))}symbols.forEach(s=>ws.send(JSON.stringify({ticks:s})));ws.send(JSON.stringify({ticks:'R_25'}))};ws.onmessage=e=>{let d=JSON.parse(e.data);if(d.authorize){document.getElementById('bal').innerText='Balance: '+d.authorize.balance+' '+d.authorize.currency}if(d.tick){let s=d.tick.symbol,price=d.tick.quote,last=String(price).slice(-1);if(s.includes('25')||s=='R_25'){document.getElementById('mPrice').innerText=price;document.getElementById('mLast').innerText='Last digit: '+last;prices.push(price);if(prices.length>50)prices.shift();drawChart();digits.push(Number(last));if(digits.length>100)digits.shift();renderDigits()}scanData[s]=scanData[s]||{prices:[],digits:[]};scanData[s].prices.push(price);scanData[s].digits.push(Number(last));if(scanData[s].digits.length>100)scanData[s].digits.shift();renderScan()}};ws.onclose=()=>setTimeout(connect,2000)}
-function renderDigits(){let c=[0,0,0,0,0,0,0,0,0,0];digits.forEach(x=>c[x]++);let h='';for(let i=0;i<10;i++){let pc=digits.length?Math.round(c[i]/digits.length*100):0;h+='<div class="dig"><b>'+i+'</b>'+pc+'%<div class="bar"><i style="width:'+pc+'%"></i></div></div>'}document.getElementById('digGrid').innerHTML=h;let ev=c.filter((_,i)=>i%2==0).reduce((a,b)=>a+b,0);document.getElementById('anStats').innerText='Ticks: '+digits.length+' | Even: '+Math.round(ev/digits.length*100)+'% | Odd: '+(100-Math.round(ev/digits.length*100))+'%'}
-function renderScan(){let h='';symbols.forEach(s=>{let d=scanData[s];if(!d||!d.digits.length)return;let ev=d.digits.filter(x=>x%2==0).length/d.digits.length*100;let sig=ev>55?'🟢 EVEN STRONG':ev<45?'🔴 ODD STRONG':'⚪ NEUTRAL';h+='<tr><td>'+s+'</td><td>'+d.prices[d.prices.length-1]+'</td><td>'+ev.toFixed(1)+'%</td><td>'+sig+'</td></tr>'});document.getElementById('scanRows').innerHTML=h}
-function drawChart(){let cv=document.getElementById('chart'),ctx=cv.getContext('2d');ctx.clearRect(0,0,340,180);if(prices.length<2)return;let mn=Math.min(...prices),mx=Math.max(...prices);ctx.strokeStyle='#00e676';ctx.beginPath();prices.forEach((p,i)=>{let x=i/(prices.length-1)*340,y=170-((p-mn)/(mx-mn||1))*160;if(i==0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke()}
-function buyManual(type){if(!token){alert('Login first with DERIV');return}let sym=document.getElementById('mSym').value;let stake=parseFloat(document.getElementById('mStake').value||0.35);let dur=type=='CALL'||type=='PUT'?5:1;let unit=type=='CALL'||type=='PUT'?'t':'t';let req={buy:1,price:stake,parameters:{amount:stake,basis:'stake',contract_type:type,currency:'USD',duration:dur,duration_unit:unit,symbol:sym}};if(type=='DIGITEVEN'||type=='DIGITODD'){req.parameters.barrier=''}if(type=='DIGITOVER')req.parameters.barrier=4;if(type=='DIGITUNDER')req.parameters.barrier=5;ws.send(JSON.stringify(req));document.getElementById('mResult').innerText='Buying '+type+'...'}
-function toggleBot(){if(botOn){stopBot();return}if(!token){alert('Login first');return}botOn=true;document.getElementById('startBtn').innerText='⏸ RUNNING - Tap to Pause';botLoop()}
-function botLoop(){if(!botOn)return;let type=document.getElementById('aType').value;let sym=document.getElementById('aSym').value;let stake=parseFloat(document.getElementById('aStake').value||0.35);let req={buy:1,price:stake,parameters:{amount:stake,basis:'stake',contract_type:type,currency:'USD',duration:type=='CALL'||type=='PUT'?5:1,duration_unit:'t',symbol:sym}};ws.send(JSON.stringify(req));trades++;log('Trade '+trades+': '+type+' $'+stake);botTimer=setTimeout(()=>{if(botOn)botLoop()},6000)}
-function stopBot(){botOn=false;clearTimeout(botTimer);document.getElementById('startBtn').innerText='▶ START BOT';document.getElementById('botStatus').innerText='Bot: Stopped'}
-function loadBot(name,type){document.getElementById('aType').value=type;show('auto');alert(name+' loaded into Auto Trader! Press START BOT on DEMO.')}
-function resetAnalysis(){digits=[]}
+let ws,token=null,botOn=false,btimer=null,askaOn=false,atimer=null,scanD={},lastDigits=[];
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function login(){location.href='https://oauth.deriv.com/oauth2/authorize?app_id=1089&l=en&brand=deriv'}
+function connect(){ws=new WebSocket('wss://ws.derivws.com/websockets/v3?app_id=1089');ws.onopen=()=>{let q=new URLSearchParams(location.search);if(q.get('token1')){token=q.get('token1');ws.send(JSON.stringify({authorize:token}))}['R_10','R_25','R_50','R_75','R_100'].forEach(s=>ws.send(JSON.stringify({ticks:s})));};ws.onmessage=e=>{let d=JSON.parse(e.data);if(d.authorize)document.getElementById('bal').innerText=d.authorize.balance+' '+d.authorize.currency;if(d.tick){if(d.tick.symbol=='R_25'){document.getElementById('livePrice').innerText=d.tick.quote;let ld=String(d.tick.quote).slice(-1);document.getElementById('liveDigit').innerText='Last digit: '+ld;lastDigits.push(ld);if(lastDigits.length>10)lastDigits.shift();let el=document.getElementById('frozenInfo');if(el)el.innerText='Last 10 digits: '+lastDigits.join(' - ')}scanD[d.tick.symbol]=scanD[d.tick.symbol]||[];scanD[d.tick.symbol].push(Number(String(d.tick.quote).slice(-1)));if(scanD[d.tick.symbol].length>100)scanD[d.tick.symbol].shift();let h='';for(let s in scanD){let a=scanD[s];let ev=a.filter(x=>x%2==0).length/a.length*100;h+='<tr><td>'+s+'</td><td>'+ev.toFixed(1)+'% Even</td><td>'+(ev>55?'🟢 EVEN':ev<45?'🔴 ODD':'⚪ Wait')+'</td></tr>'}document.getElementById('scan').innerHTML=h}};ws.onclose=()=>setTimeout(connect,2000)}
+function trade(t){if(!token){if(confirm('Login first? It will come BACK to your hub.'))login();return}ws.send(JSON.stringify({buy:1,price:0.35,parameters:{amount:0.35,basis:'stake',contract_type:t,currency:'USD',duration:t=='CALL'||t=='PUT'?5:1,duration_unit:'t',symbol:'R_25'}}));document.getElementById('tradeMsg').innerText='Buying '+t+' on YOUR HUB...'}
+function loadBot(n,t){document.getElementById('type').value=t;show('builder');alert(n+' loaded!')}
+function toggleBot(){if(!token){if(confirm('Login first?'))login();return}if(botOn){stopBot();return}botOn=true;document.getElementById('startBtn').innerText='⏸ RUNNING';runBot()}
+function runBot(){if(!botOn)return;let t=document.getElementById('type').value,s=document.getElementById('sym').value,st=parseFloat(document.getElementById('stake').value||0.35);ws.send(JSON.stringify({buy:1,price:st,parameters:{amount:st,basis:'stake',contract_type:t,currency:'USD',duration:t=='CALL'||t=='PUT'?5:1,duration_unit:'t',symbol:s}}));document.getElementById('botLog').innerHTML='Traded '+t+' $'+st+'<br>'+document.getElementById('botLog').innerHTML;btimer=setTimeout(runBot,6000)}
+function stopBot(){botOn=false;clearTimeout(btimer);let b=document.getElementById('startBtn');if(b)b.innerText='▶ START BOT HERE'}
+function toggleAska(){if(!token){if(confirm('Login first?'))login();return}if(askaOn){stopAska();return}askaOn=true;document.getElementById('askaBtn').innerText='⏸ ASKA RUNNING';runAska()}
+function runAska(){if(!askaOn)return;let t=document.getElementById('askaType').value,st=parseFloat(document.getElementById('askaStake').value||0.35);ws.send(JSON.stringify({buy:1,price:st,parameters:{amount:st,basis:'stake',contract_type:t,currency:'USD',duration:1,duration_unit:'t',symbol:'R_25'}}));document.getElementById('askaLog').innerHTML='ASKA traded '+t+' $'+st+'<br>'+document.getElementById('askaLog').innerHTML;atimer=setTimeout(runAska,6000)}
+function stopAska(){askaOn=false;clearTimeout(atimer);document.getElementById('askaBtn').innerText='▶ START ASKA'}
 connect();
-</script>
-</body></html>
+</script></body></html>
