@@ -1,75 +1,88 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeriFlow Trader</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeriFlow - Trading Hub</title>
 <style>
-body{background:#0b0e17;color:white;font-family:Arial;padding:15px;text-align:center}
-.card{background:#151a2e;padding:15px;border-radius:15px;margin:10px 0}
-button{background:#00e676;color:black;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;width:100%;margin:5px 0}
-input,select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
-.big{font-size:32px;color:#00e676;font-weight:bold}
-.small{color:#aaa;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#070b14;color:#fff;padding:12px}
+.top{display:flex;justify-content:space-between;align-items:center;background:#0f1626;padding:12px;border-radius:14px}
+.top b{font-size:20px}.top b span{color:#00e676}
+.live{color:#00e676;font-size:12px}
+button{background:#00e676;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+button.red{background:#ff5252;color:#fff}button.blue{background:#2979ff;color:#fff}button.gray{background:#26314a;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.card{background:#111a2e;border:1px solid #22304f;border-radius:14px;padding:14px;cursor:pointer}
+.card h3{font-size:16px}.card p{font-size:12px;color:#9aa8c7;margin-top:6px}
+.card .big{font-size:26px;margin-top:8px}
+.page{display:none}.page.active{display:block}
+.box{background:#111a2e;border:1px solid #22304f;border-radius:14px;padding:14px;margin:10px 0}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #33415e;background:#0a0f1e;color:#fff;margin:6px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #22304f;text-align:left}
+.bar{height:8px;background:#22304f;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#00e676}
+canvas{width:100%;height:180px;background:#0a0f1e;border-radius:12px}
+.small{font-size:12px;color:#9aa8c7}.green{color:#00e676}.redc{color:#ff5252}
+.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.dig{background:#0a0f1e;border:1px solid #22304f;border-radius:12px;padding:10px;text-align:center}.dig b{font-size:22px;display:block}
 </style>
 </head>
 <body>
-<h1>🔥 DeriFlow Trader</h1>
-<p class="small">Trade Deriv Inside DeriFlow - Like DB Traders</p>
-<div class="card">
-<h3>1. Login With Deriv</h3>
-<button onclick="login()">LOGIN WITH DERIV</button>
-<p id="balance">Balance: Not logged in - DEMO Mode</p>
+<div class="top"><div><b>🔥 Deri<span>Flow</span></b><div class="live">● TRADING HUB LIVE</div></div><div style="text-align:right"><div id="bal">Balance: --</div><button onclick="login()">LOGIN WITH DERIV</button></div></div>
+
+<div id="home" class="page active">
+<div class="grid">
+<div class="card" onclick="show('scanner')"><h3>📊 Pro Scanner</h3><p>Rank 13 markets by digit score</p><div class="big">Scan →</div></div>
+<div class="card" onclick="show('auto')"><h3>🤖 Auto Trader</h3><p>Speedbot style - auto buy</p><div class="big">Start Bot →</div></div>
+<div class="card" onclick="show('manual')"><h3>✋ Manual Trader</h3><p>Buy Rise / Fall yourself</p><div class="big">Trade →</div></div>
+<div class="card" onclick="show('analysis')"><h3>🎯 Analysis Tool</h3><p>Digit % - Even / Odd / Over / Under</p><div class="big">Analyse →</div></div>
+<div class="card" onclick="show('charts')"><h3>📈 Charts</h3><p>Live price + last digit</p><div class="big">View →</div></div>
+<div class="card" onclick="show('bots')"><h3>📚 Free Bots</h3><p>Ready strategies library</p><div class="big">Open →</div></div>
 </div>
-<div class="card">
-<h3>Volatility 25 (1s) - LIVE</h3>
-<div class="big" id="price">---</div>
-<div>Last Digit: <b id="digit" style="font-size:28px">-</b></div>
-<p class="small" id="digits">Last digits: -</p>
+<div class="box"><h3>Welcome to DeriFlow</h3><p class="small">Your Deriv trading hub. Login with Deriv, use DEMO first. Never trade real money you cannot afford to lose. Volatility indices are random - no bot can guarantee profit.</p></div>
 </div>
-<div class="card">
-<h3>📊 Analyzer - Last 100 Ticks</h3>
-<p>Over 5: <b id="over">--%</b> | Under 5: <b id="under">--%</b></p>
-<p>Even: <b id="even">--%</b> | Odd: <b id="odd">--%</b></p>
-<p id="signal" style="color:#00e676">Waiting for ticks...</p>
-</div>
-<div class="card">
-<h3>🤖 Bot Settings</h3>
-<select id="type"><option value="UNDER">UNDER</option><option value="OVER">OVER</option></select>
-<input id="stake" type="number" value="0.35">
-<button onclick="startBot()" style="background:#2979ff;color:white">START BOT (DEMO)</button>
-<button onclick="stopBot()" style="background:#ff1744;color:white">STOP BOT</button>
-<p id="botStatus">Bot: STOPPED</p>
-<p id="botLog">Log: Ready...</p>
-</div>
-<p class="small">⚠️ DEMO ONLY - Practice first. Trading is risky.</p>
+
+<div id="scanner" class="page"><button class="gray" onclick="show('home')">← Back to Hub</button><div class="box"><h3>📊 Pro Scanner - 13 Markets</h3><p class="small">Score = Even % in last 100 ticks. High = strong.</p><table><thead><tr><th>Market</th><th>Price</th><th>Even %</th><th>Signal</th></tr></thead><tbody id="scanRows"></tbody></table></div></div>
+
+<div id="auto" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>🤖 Auto Trader - Speedbot</h3>
+<select id="aSym"><option value="R_25">Volatility 25 (1s)</option><option value="R_10">Volatility 10 (1s)</option><option value="R_50">Volatility 50 (1s)</option><option value="R_75">Volatility 75 (1s)</option><option value="R_100">Volatility 100 (1s)</option></select>
+<div class="row"><input id="aStake" type="number" value="0.35" step="0.01" placeholder="Stake"><input id="aTP" type="number" value="5" placeholder="Take Profit"><input id="aSL" type="number" value="5" placeholder="Stop Loss"></div>
+<select id="aType"><option value="DIGITEVEN">Even</option><option value="DIGITODD">Odd</option><option value="DIGITOVER">Over 4</option><option value="DIGITUNDER">Under 5</option><option value="CALL">Rise</option><option value="PUT">Fall</option></select>
+<div class="row"><button id="startBtn" onclick="toggleBot()">▶ START BOT</button><button class="red" onclick="stopBot()">■ STOP</button></div>
+<p class="small" id="botStatus">Bot: Stopped | Profit: $0.00 | Trades: 0</p><div id="botLog" class="small"></div></div></div>
+
+<div id="manual" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>✋ Manual Trader</h3><div class="big" id="mPrice">--</div><div class="small" id="mLast">Last digit: --</div>
+<select id="mSym"><option value="R_25">Volatility 25 (1s)</option><option value="R_10">Volatility 10 (1s)</option><option value="R_50">Volatility 50 (1s)</option><option value="R_75">Volatility 75 (1s)</option><option value="R_100">Volatility 100 (1s)</option></select>
+<input id="mStake" type="number" value="0.35" step="0.01"><div class="row"><button onclick="buyManual('CALL')">▲ RISE</button><button class="red" onclick="buyManual('PUT')">▼ FALL</button></div>
+<div class="row"><button class="blue" onclick="buyManual('DIGITEVEN')">EVEN</button><button class="blue" onclick="buyManual('DIGITODD')">ODD</button></div><p class="small" id="mResult">Login to trade. Use DEMO.</p></div></div>
+
+<div id="analysis" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>🎯 Analysis Tool</h3><select id="anSym" onchange="resetAnalysis()"><option value="R_25">Volatility 25 (1s)</option><option value="R_10">Volatility 10 (1s)</option><option value="R_50">Volatility 50 (1s)</option><option value="R_75">Volatility 75 (1s)</option><option value="R_100">Volatility 100 (1s)</option></select><div class="digits" id="digGrid"></div><p class="small" id="anStats"></p></div></div>
+
+<div id="charts" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>📈 Live Chart</h3><canvas id="chart" width="340" height="180"></canvas><p class="small" id="chartInfo"></p></div></div>
+
+<div id="bots" class="page"><button class="gray" onclick="show('home')">← Back</button><div class="box"><h3>📚 Free Bots Library</h3>
+<div class="card" style="margin:8px 0" onclick="loadBot('Even Hunter','DIGITEVEN')"><h3>Even Hunter</h3><p>Trade EVEN on every tick. Flat stake.</p></div>
+<div class="card" style="margin:8px 0" onclick="loadBot('Odd Sniper','DIGITODD')"><h3>Odd Sniper</h3><p>Trade ODD on every tick. Flat stake.</p></div>
+<div class="card" style="margin:8px 0" onclick="loadBot('Rise Rider','CALL')"><h3>Rise Rider - 5 Ticks</h3><p>Trade RISE 5 ticks.</p></div>
+<p class="small">Tap a bot → it loads into Auto Trader. Always test on DEMO.</p></div></div>
+
 <script>
-let ws, digits=[];
-const app_id=1089;
-function connect(){
-ws=new WebSocket('wss://ws.derivws.com/websockets/v3?app_id='+app_id);
-ws.onopen=()=>{ws.send(JSON.stringify({ticks:'R_25'}));};
-ws.onmessage=(m)=>{let d=JSON.parse(m.data);
-if(d.tick){let pr=d.tick.quote;document.getElementById('price').innerText=pr;
-let last=String(pr).slice(-1);document.getElementById('digit').innerText=last;
-digits.push(Number(last));if(digits.length>100)digits.shift();
-document.getElementById('digits').innerText='Last digits: '+digits.slice(-20).join(', ');
-analyze();}};
-}
-function analyze(){
-let over=digits.filter(x=>x>5).length;let under=digits.filter(x=>x<5).length;
-let even=digits.filter(x=>x%2==0).length;let odd=digits.filter(x=>x%2==1).length;
-document.getElementById('over').innerText=Math.round(over/digits.length*100)+'%';
-document.getElementById('under').innerText=Math.round(under/digits.length*100)+'%';
-document.getElementById('even').innerText=Math.round(even/digits.length*100)+'%';
-document.getElementById('odd').innerText=Math.round(odd/digits.length*100)+'%';
-document.getElementById('signal').innerText=under>over?'Signal: UNDER is hot 🔥':'Signal: OVER is hot 🔥';
-}
-function login(){location.href='https://oauth.deriv.com/oauth2/authorize?app_id='+app_id+'&l=en&brand=deriv';}
-function startBot(){document.getElementById('botStatus').innerText='Bot: RUNNING (DEMO - Analyzing...)';}
-function stopBot(){document.getElementById('botStatus').innerText='Bot: STOPPED';}
+let ws,token=null,profit=0,trades=0,botOn=false,botTimer=null;
+let ticks=[],prices=[],digits=[],scanData={};
+let symbols=["R_10","R_25","R_50","R_75","R_100","R_10_1s","R_25_1s","R_50_1s","R_75_1s","R_100_1s","1HZ10V","1HZ25V","1HZ50V"];
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function login(){location.href="https://oauth.deriv.com/oauth2/authorize?app_id=1089&l=en&signup_device=desktop&brand=deriv"}
+function log(m){document.getElementById('botLog').innerHTML=m+"<br>"+document.getElementById('botLog').innerHTML}
+function connect(){ws=new WebSocket('wss://ws.derivws.com/websockets/v3?app_id=1089');ws.onopen=()=>{let p=new URLSearchParams(location.search);if(p.get('token1')){token=p.get('token1');ws.send(JSON.stringify({authorize:token}))}symbols.forEach(s=>ws.send(JSON.stringify({ticks:s})));ws.send(JSON.stringify({ticks:'R_25'}))};ws.onmessage=e=>{let d=JSON.parse(e.data);if(d.authorize){document.getElementById('bal').innerText='Balance: '+d.authorize.balance+' '+d.authorize.currency}if(d.tick){let s=d.tick.symbol,price=d.tick.quote,last=String(price).slice(-1);if(s.includes('25')||s=='R_25'){document.getElementById('mPrice').innerText=price;document.getElementById('mLast').innerText='Last digit: '+last;prices.push(price);if(prices.length>50)prices.shift();drawChart();digits.push(Number(last));if(digits.length>100)digits.shift();renderDigits()}scanData[s]=scanData[s]||{prices:[],digits:[]};scanData[s].prices.push(price);scanData[s].digits.push(Number(last));if(scanData[s].digits.length>100)scanData[s].digits.shift();renderScan()}};ws.onclose=()=>setTimeout(connect,2000)}
+function renderDigits(){let c=[0,0,0,0,0,0,0,0,0,0];digits.forEach(x=>c[x]++);let h='';for(let i=0;i<10;i++){let pc=digits.length?Math.round(c[i]/digits.length*100):0;h+='<div class="dig"><b>'+i+'</b>'+pc+'%<div class="bar"><i style="width:'+pc+'%"></i></div></div>'}document.getElementById('digGrid').innerHTML=h;let ev=c.filter((_,i)=>i%2==0).reduce((a,b)=>a+b,0);document.getElementById('anStats').innerText='Ticks: '+digits.length+' | Even: '+Math.round(ev/digits.length*100)+'% | Odd: '+(100-Math.round(ev/digits.length*100))+'%'}
+function renderScan(){let h='';symbols.forEach(s=>{let d=scanData[s];if(!d||!d.digits.length)return;let ev=d.digits.filter(x=>x%2==0).length/d.digits.length*100;let sig=ev>55?'🟢 EVEN STRONG':ev<45?'🔴 ODD STRONG':'⚪ NEUTRAL';h+='<tr><td>'+s+'</td><td>'+d.prices[d.prices.length-1]+'</td><td>'+ev.toFixed(1)+'%</td><td>'+sig+'</td></tr>'});document.getElementById('scanRows').innerHTML=h}
+function drawChart(){let cv=document.getElementById('chart'),ctx=cv.getContext('2d');ctx.clearRect(0,0,340,180);if(prices.length<2)return;let mn=Math.min(...prices),mx=Math.max(...prices);ctx.strokeStyle='#00e676';ctx.beginPath();prices.forEach((p,i)=>{let x=i/(prices.length-1)*340,y=170-((p-mn)/(mx-mn||1))*160;if(i==0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke()}
+function buyManual(type){if(!token){alert('Login first with DERIV');return}let sym=document.getElementById('mSym').value;let stake=parseFloat(document.getElementById('mStake').value||0.35);let dur=type=='CALL'||type=='PUT'?5:1;let unit=type=='CALL'||type=='PUT'?'t':'t';let req={buy:1,price:stake,parameters:{amount:stake,basis:'stake',contract_type:type,currency:'USD',duration:dur,duration_unit:unit,symbol:sym}};if(type=='DIGITEVEN'||type=='DIGITODD'){req.parameters.barrier=''}if(type=='DIGITOVER')req.parameters.barrier=4;if(type=='DIGITUNDER')req.parameters.barrier=5;ws.send(JSON.stringify(req));document.getElementById('mResult').innerText='Buying '+type+'...'}
+function toggleBot(){if(botOn){stopBot();return}if(!token){alert('Login first');return}botOn=true;document.getElementById('startBtn').innerText='⏸ RUNNING - Tap to Pause';botLoop()}
+function botLoop(){if(!botOn)return;let type=document.getElementById('aType').value;let sym=document.getElementById('aSym').value;let stake=parseFloat(document.getElementById('aStake').value||0.35);let req={buy:1,price:stake,parameters:{amount:stake,basis:'stake',contract_type:type,currency:'USD',duration:type=='CALL'||type=='PUT'?5:1,duration_unit:'t',symbol:sym}};ws.send(JSON.stringify(req));trades++;log('Trade '+trades+': '+type+' $'+stake);botTimer=setTimeout(()=>{if(botOn)botLoop()},6000)}
+function stopBot(){botOn=false;clearTimeout(botTimer);document.getElementById('startBtn').innerText='▶ START BOT';document.getElementById('botStatus').innerText='Bot: Stopped'}
+function loadBot(name,type){document.getElementById('aType').value=type;show('auto');alert(name+' loaded into Auto Trader! Press START BOT on DEMO.')}
+function resetAnalysis(){digits=[]}
 connect();
 </script>
-</body>
-</html>
+</body></html>
